@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Heritage — О нас</title>
+    <style>
+        /* Обнуление отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Настройки страницы */
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* Затемнение фона */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.40);
+            z-index: -1;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 20px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header-full {
+            background-color: #2E8B57;
+            width: 100%;
+            padding: 18px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .header-full .container {
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 44px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .header-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+        .header-menu a:hover {
+            color: #c8e6d0;
+            text-decoration: underline;
+        }
+
+        /* ===== БЛОКИ ===== */
+        .block-main {
+            background-color: rgba(46, 139, 87, 0.88);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        .block-light {
+            background-color: rgba(255, 255, 255, 0.78);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: #2E3B2E;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: rgba(46, 139, 87, 0.85);
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ===== СОЦСЕТИ ===== */
+        /* Блок с иконкой соцсети */
+        .social-link {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        /* Иконки соцсетей — круглые, 48px */
+        .social-link img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+
+        /* ===== ZERO-БЛОК ===== */
+        .zero-block {
+            background: rgba(255, 255, 255, 0.90);
+            border-radius: 25px;
+            padding: 18px;
+            border: 2px dashed #2E8B57;
+            color: #2E3B2E;
+            text-align: center;
+        }
+        .zero-block img {
+            max-width: 100%;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        /* Общие стили для ссылок */
+        a {
+            color: white;
+        }
+        a:hover {
+            color: #c8e6d0;
+        }
+
+        /* Ссылки в светлом блоке — зелёные */
+        .block-light a {
+            color: #2E8B57;
+        }
+        .block-light a:hover {
+            color: #1f6b42;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 700px) {
+            .header-full .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .header-menu a {
+                margin: 0 12px;
+                font-size: 14px;
+            }
+            .brand {
+                font-size: 34px;
+            }
+            .social-link {
+                margin-right: 12px;
+            }
+            .social-link img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Затемнение -->
+<div class="overlay"></div>
+
+<!-- ===== ШАПКА ===== -->
+<div class="header-full">
+    <div class="container">
+        <span class="brand">Heritage</span>
+        <div class="header-menu">
+            <a href="index.html">Лента</a>
+            <a href="account.html">Мой аккаунт</a>
+            <a href="publish.html">Опубликовать</a>
+            <a href="about.html">О нас</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== КОНТЕНТ ===== -->
+<div class="container">
+
+    <!-- БЛОК: О проекте -->
+    <div class="block-light">
+        <font size="5" face="Georgia" color="#2E8B57"><b>О проекте</b></font><br><br>
+        <font size="3" color="#2E3B2E">Мы создали пространство Heritage, чтобы напомнить: вы не одни. Наш сайт - это то место, где люди делятся реальным опытом, историями и искренней поддержкой. Попали в тупик? Нужен свежий взгляд или рабочий совет из первых рук? Здесь каждый может найти готовое решение, а тот, кто прошел через похожую трудность - протянет руку помощи. Вместе мы превращаем ошибки в уроки, а проблемы - в пройденные этапы.</font>
+    </div>
+
+    <!-- БЛОК: Контакты и соцсети -->
+    <div class="block-main">
+        <table style="background: transparent; width: 100%;">
+            <tr>
+                <td width="50%" valign="top">
+                    <font size="4" face="Georgia"><b>Контакты</b></font><br><br>
+                    <font size="2">andrejbliznov029@gmail.com</font><br>
+                    <font size="2">+7 (953) 100-99-71</font><br>
+                    <font size="2">г. Майкоп, ст. Ханская, ул. Речная д.6</font>
+                </td>
+                <td width="50%" valign="top">
+                    <font size="4" face="Georgia"><b>Мы в соцсетях</b></font><br><br>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/Anderson_Gans1" target="_blank" class="social-link">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+                    </a>
+
+                    <!-- VK -->
+                    <a href="https://vk.ru/id680400181" target="_blank" class="social-link">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/VK.com-logo.svg" alt="VK">
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/andersonganss?igsh=NWtldHFuZnFmZXZq&utm_source=qr" target="_blank" class="social-link">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram">
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- БЛОК: Карта + Zero-блок -->
+    <div class="block-light">
+        <table style="background: transparent; width: 100%;">
+            <tr>
+                <td width="50%" valign="top">
+                    <font size="4" face="Georgia" color="#2E8B57"><b>Карта</b></font><br>
+                    <!-- Яндекс.Карты, встроенные через iframe -->
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A1a2b3c4d5e6f7g8h9i0j&source=constructor" width="100%" height="220" frameborder="0" style="border-radius: 20px;"></iframe>
+                </td>
+                <td width="50%" valign="top">
+                    <font size="4" face="Georgia" color="#2E8B57"><b>Zero-блок</b></font><br>
+                    <!-- Zero-блок: место для экспериментов с кодом -->
+                    <div class="zero-block">
+                        <font size="3"><b>Ваша зона кастомизации</b></font><br>
+                        <font size="2">Я не знаю что писать...</font><br>
+                        <img src="zero_image.jpg" alt="Картинка для Zero-блока">
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div class="footer">
+        <font size="2">2026 Heritage — наследие историй и лайфхаков</font>
+    </div>
+
+</div>
+</body>
+</html>

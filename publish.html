@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Heritage — Моя новая история</title>
+    <style>
+        /* Обнуление отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Настройки страницы */
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* Затемнение фона */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.40);
+            z-index: -1;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 20px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header-full {
+            background-color: #2E8B57;
+            width: 100%;
+            padding: 18px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .header-full .container {
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 44px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .header-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+        .header-menu a:hover {
+            color: #c8e6d0;
+            text-decoration: underline;
+        }
+
+        /* ===== БЛОКИ ===== */
+        .block-main {
+            background-color: rgba(46, 139, 87, 0.88);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        .block-light {
+            background-color: rgba(255, 255, 255, 0.78);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: #2E3B2E;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: rgba(46, 139, 87, 0.85);
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ===== ЭЛЕМЕНТЫ ФОРМЫ ===== */
+        input, textarea, select {
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid #ccc;
+            padding: 10px 14px;
+            border-radius: 25px;
+            font-family: inherit;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 8px;
+        }
+
+        /* Текстовое поле можно растягивать только по вертикали */
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Кнопки */
+        button {
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1f6b42;
+        }
+
+        /* Отступ для строк формы */
+        .form-row {
+            margin-bottom: 16px;
+        }
+
+        /* Ссылки в светлом блоке */
+        .block-light a {
+            color: #2E8B57;
+        }
+        .block-light a:hover {
+            color: #1f6b42;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 700px) {
+            .header-full .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .header-menu a {
+                margin: 0 12px;
+                font-size: 14px;
+            }
+            .brand {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Затемнение -->
+<div class="overlay"></div>
+
+<!-- ===== ШАПКА ===== -->
+<div class="header-full">
+    <div class="container">
+        <span class="brand">Heritage</span>
+        <div class="header-menu">
+            <a href="index.html">Лента</a>
+            <a href="account.html">Мой аккаунт</a>
+            <a href="publish.html">Опубликовать</a>
+            <a href="about.html">О нас</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== КОНТЕНТ ===== -->
+<div class="container">
+
+    <!-- БЛОК: Форма публикации истории -->
+    <div class="block-light">
+        <font size="5" face="Georgia" color="#2E8B57"><b>Моя новая история</b></font><br><br>
+
+        <!-- Форма с полями: заголовок, жанр, текст -->
+        <form action="#" method="post" id="publishForm">
+            <div class="form-row">
+                <font size="3"><b>Заголовок</b></font><br>
+                <input type="text" name="title" id="storyTitle">
+            </div>
+
+            <div class="form-row">
+                <font size="3"><b>Жанр</b></font><br>
+                <select name="genre" id="storyGenre">
+                    <option>Мотивация</option>
+                    <option>Лайфхаки</option>
+                    <option>Жизненные уроки</option>
+                    <option>Добрые истории</option>
+                    <option>История успеха</option>
+                    <option>Финансы и бюджет</option>
+                    <option>Здоровье и привычки</option>
+                    <option>Отношения и семья</option>
+                    <option>Саморазвитие</option>
+                    <option>Путешествия</option>
+                    <option>Работа и карьера</option>
+                    <option>Творчество и хобби</option>
+                    <option>Психология</option>
+                    <option>Книги и знания</option>
+                    <option>Преодоление страхов</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <font size="3"><b>Текст истории</b></font><br>
+                <textarea id="storyText" placeholder="Напишите здесь..."></textarea>
+            </div>
+
+            <!-- Кнопка вызова JavaScript, кнопка очистки -->
+            <button type="button" onclick="publishStory()">Опубликовать</button>
+            <button type="reset">Очистить</button>
+        </form>
+
+        <!-- Место для вывода сообщения об успехе/ошибке -->
+        <div id="message" style="margin-top: 20px; color: #2E8B57;"></div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div class="footer">
+        <font size="2">2026 Heritage — наследие историй и лайфхаков</font>
+    </div>
+
+</div>
+
+<!-- ===== СКРИПТ: Обработка публикации истории ===== -->
+<script>
+    function publishStory() {
+        // Получаем значения из полей
+        let title = document.getElementById('storyTitle').value;
+        let text = document.getElementById('storyText').value;
+
+        // Проверка: заполнены ли поля
+        if (!title || !text) {
+            document.getElementById('message').innerHTML = '<font color="red">Заполните заголовок и текст истории</font>';
+            return;
+        }
+
+        // Сообщение об успехе
+        document.getElementById('message').innerHTML = '<font color="green">История опубликована! Она появится в ленте и в вашем аккаунте после модерации.</font>';
+
+        // Очистка формы
+        document.getElementById('publishForm').reset();
+
+        // Через 4 секунды убираем сообщение
+        setTimeout(() => {
+            document.getElementById('message').innerHTML = '';
+        }, 4000);
+    }
+</script>
+</body>
+</html>

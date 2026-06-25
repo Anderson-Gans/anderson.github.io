@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Heritage — Лента историй</title>
+    <style>
+        /* Обнуляем отступы у всех элементов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Основные настройки страницы: шрифт, фоновое изображение */
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* Затемнение фона для читаемости текста */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.40);
+            z-index: -1;
+        }
+
+        /* Контейнер — центрирует контент, ширина не больше 1000px */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 20px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== ШАПКА ========== */
+        /* Верхний блок на всю ширину, зелёный фон */
+        .header-full {
+            background-color: #2E8B57;
+            width: 100%;
+            padding: 18px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Контейнер внутри шапки — flex, чтобы логотип и меню были в одну строку */
+        .header-full .container {
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap; /* Запрещаем перенос на новую строку */
+        }
+
+        /* Логотип Heritage — крупный, курсив, белый */
+        .brand {
+            font-size: 44px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            white-space: nowrap; /* Запрещаем перенос названия */
+        }
+
+        /* Меню: ссылки белые, при наведении — подчёркивание */
+        .header-menu {
+            white-space: nowrap; /* Запрещаем перенос пунктов меню */
+        }
+        .header-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-left: 25px;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+        .header-menu a:hover {
+            color: #c8e6d0;
+            text-decoration: underline;
+        }
+
+        /* ========== ОСТАЛЬНЫЕ СТИЛИ ========== */
+        /* Зелёный блок с прозрачностью и размытием фона */
+        .block-main {
+            background-color: rgba(46, 139, 87, 0.88);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Белый полупрозрачный блок (эффект тумана) */
+        .block-light {
+            background-color: rgba(255, 255, 255, 0.78);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: #2E3B2E;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Карточка истории: белая, слева зелёная полоса */
+        .story-card {
+            background-color: rgba(255, 255, 255, 0.88);
+            border-left: 6px solid #2E8B57;
+            padding: 15px 18px;
+            border-radius: 24px;
+            margin-bottom: 18px;
+            color: #2E3B2E;
+        }
+
+        /* Жанровые фильтры — как кнопки-якоря */
+        .filter-link {
+            background-color: rgba(46, 139, 87, 0.20);
+            padding: 6px 16px;
+            border-radius: 40px;
+            margin-right: 8px;
+            display: inline-block;
+        }
+        .filter-link a {
+            color: #1f4d33;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .filter-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: rgba(46, 139, 87, 0.85);
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Общие стили для кнопок */
+        button {
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1f6b42;
+        }
+
+        /* Ссылки внутри светлых блоков — зелёные */
+        .block-light a {
+            color: #2E8B57;
+        }
+        .block-light a:hover {
+            color: #1f6b42;
+        }
+
+        /* ========== АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ ========== */
+        @media (max-width: 700px) {
+            .header-full .container {
+                flex-direction: column;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .header-menu a {
+                margin: 0 12px;
+                font-size: 14px;
+            }
+            .brand {
+                font-size: 34px;
+            }
+            /* На телефонах меню можно переносить */
+            .header-menu {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Затемнение фона -->
+<div class="overlay"></div>
+
+<!-- ===== ШАПКА С МЕНЮ ===== -->
+<div class="header-full">
+    <div class="container">
+        <span class="brand">Heritage</span>
+        <div class="header-menu">
+            <a href="index.html">Лента</a>
+            <a href="account.html">Мой аккаунт</a>
+            <a href="publish.html">Опубликовать</a>
+            <a href="about.html">О нас</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== КОНТЕНТ ===== -->
+<div class="container">
+
+    <!-- БЛОК: Лента историй -->
+    <div class="block-light">
+        <font size="5" face="Georgia" color="#2E8B57"><b>Лента историй</b></font><br>
+        <font size="2" color="#2E3B2E">Фильтр по жанрам:</font><br><br>
+
+        <!-- Фильтры: якоря на жанры -->
+        <div>
+            <span class="filter-link"><a href="#motivation">Мотивация</a></span>
+            <span class="filter-link"><a href="#lifehack">Лайфхаки</a></span>
+            <span class="filter-link"><a href="#lesson">Жизненные уроки</a></span>
+            <span class="filter-link"><a href="#kind">Добрые истории</a></span>
+            <span class="filter-link"><a href="index.html">Все</a></span>
+        </div>
+        <br>
+
+        <!-- Карточка истории #1 -->
+        <div class="story-card">
+            <font size="4"><b>Как я начал бегать в 6 утра</b></font>
+            <font size="2" color="#2E8B57">  #Мотивация</font><br>
+            <font size="2">Раньше я ненавидел утра, но однажды решил попробовать. Первые 3 дня было тяжело, но через неделю появилась энергия на весь день.</font><br>
+            <font size="1" color="#6B7B6B">— Алексей, 2 дня назад | ❤️ 24</font>
+        </div>
+
+        <!-- Карточка истории #2 -->
+        <div class="story-card">
+            <font size="4"><b>Как запоминать прочитанное</b></font>
+            <font size="2" color="#2E8B57">  #Лайфхак</font><br>
+            <font size="2">Метод Фейнмана: объясняй прочитанное вслух, как будто учишь ребёнка. Через 10 минут повторяю — запоминается в 3 раза лучше!</font><br>
+            <font size="1" color="#6B7B6B">— Марина, вчера | ❤️ 47</font>
+        </div>
+
+        <!-- Карточка истории #3 -->
+        <div class="story-card">
+            <font size="4"><b>Не бойтесь ошибаться</b></font>
+            <font size="2" color="#2E8B57">  #Жизненный урок</font><br>
+            <font size="2">Меня уволили с первой работы, я считал это крахом. Но именно это подтолкнуло открыть своё дело. Ошибки — это просто данные.</font><br>
+            <font size="1" color="#6B7B6B">— Дмитрий, 5 дней назад | ❤️ 112</font>
+        </div>
+
+        <!-- Карточка истории #4 -->
+        <div class="story-card">
+            <font size="4"><b>Соседка, которая стала семьёй</b></font>
+            <font size="2" color="#2E8B57">  #Добрая история</font><br>
+            <font size="2">Переехав в новый город, я никого не знал. Пожилая соседка пригласила на чай. Теперь мы печём пироги вместе.</font><br>
+            <font size="1" color="#6B7B6B">— Елена, неделю назад | ❤️ 89</font>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div class="footer">
+        <font size="2">2026 Heritage — наследие историй и лайфхаков</font>
+    </div>
+
+</div>
+</body>
+</html>

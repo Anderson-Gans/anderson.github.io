@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Heritage — Мой аккаунт</title>
+    <style>
+        /* Обнуление отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Настройки страницы: шрифт, фоновая картинка */
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* Затемнение фона */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.40);
+            z-index: -1;
+        }
+
+        /* Контейнер с ограничением ширины */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 20px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ШАПКА ===== */
+        .header-full {
+            background-color: #2E8B57;
+            width: 100%;
+            padding: 18px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .header-full .container {
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Логотип */
+        .brand {
+            font-size: 44px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* Меню */
+        .header-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+        .header-menu a:hover {
+            color: #c8e6d0;
+            text-decoration: underline;
+        }
+
+        /* ===== БЛОКИ ===== */
+        .block-main {
+            background-color: rgba(46, 139, 87, 0.88);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        .block-light {
+            background-color: rgba(255, 255, 255, 0.78);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: #2E3B2E;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: rgba(46, 139, 87, 0.85);
+            border-radius: 28px;
+            padding: 18px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Поля ввода */
+        input {
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid #ccc;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-family: inherit;
+            margin-right: 6px;
+        }
+
+        /* Кнопки */
+        button {
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1f6b42;
+        }
+
+        /* Ссылки в зелёном блоке — белые */
+        a {
+            color: white;
+        }
+        a:hover {
+            color: #c8e6d0;
+        }
+
+        /* Ссылки в светлом блоке — зелёные */
+        .block-light a {
+            color: #2E8B57;
+        }
+        .block-light a:hover {
+            color: #1f6b42;
+        }
+
+        /* ===== ТАБЛИЦА С ИСТОРИЯМИ ===== */
+        .stories-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+        .stories-table th {
+            background-color: #2E8B57;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .stories-table td {
+            padding: 10px 15px;
+            background-color: rgba(255, 255, 255, 0.80);
+            border-bottom: 1px solid #e8ddd0;
+        }
+        .stories-table tr:last-child td {
+            border-bottom: none;
+        }
+        .stories-table tr:hover td {
+            background-color: rgba(46, 139, 87, 0.10);
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 700px) {
+            .header-full .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .header-menu a {
+                margin: 0 12px;
+                font-size: 14px;
+            }
+            .brand {
+                font-size: 34px;
+            }
+            .stories-table th, .stories-table td {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Затемнение -->
+<div class="overlay"></div>
+
+<!-- ===== ШАПКА ===== -->
+<div class="header-full">
+    <div class="container">
+        <span class="brand">Heritage</span>
+        <div class="header-menu">
+            <a href="index.html">Лента</a>
+            <a href="account.html">Мой аккаунт</a>
+            <a href="publish.html">Опубликовать</a>
+            <a href="about.html">О нас</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== КОНТЕНТ ===== -->
+<div class="container">
+
+    <!-- БЛОК: Вход в аккаунт -->
+    <div class="block-main">
+        <font size="4" face="Georgia"><b>Вход в аккаунт</b></font><br><br>
+        <form action="#" method="post">
+            <input type="text" name="login" placeholder="Логин" size="20">
+            <input type="password" name="pass" placeholder="Пароль" size="20">
+            <button type="submit">Войти</button>
+            <font size="2"> | <a href="#">Регистрация</a></font>
+        </form>
+    </div>
+
+    <!-- БЛОК: Профиль пользователя -->
+    <div class="block-light">
+        <font size="5" face="Georgia" color="#2E8B57"><b>Мой профиль</b></font><br><br>
+        <font size="3"><b>Андрей Б.</b></font><br>
+        <font size="2" color="#2E3B2E">На сайте с 10 марта 2026</font><br>
+        <font size="2" color="#2E3B2E">Опубликовано историй: 3</font><br>
+        <hr>
+        <font size="4" color="#2E8B57"><b>Мои истории</b></font><br><br>
+
+        <!-- Таблица с историями пользователя -->
+        <table class="stories-table">
+            <thead>
+                <tr>
+                    <th>Заголовок</th>
+                    <th>Жанр</th>
+                    <th>Дата</th>
+                    <th>Лайки</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Как я поборол страх публичных выступлений</td>
+                    <td>Мотивация</td>
+                    <td>10.03.2026</td>
+                    <td>34</td>
+                </tr>
+                <tr>
+                    <td>Лайфхак: уборка за 15 минут</td>
+                    <td>Лайфхаки</td>
+                    <td>05.03.2026</td>
+                    <td>21</td>
+                </tr>
+                <tr>
+                    <td>Почему важно говорить нет</td>
+                    <td>Жизненные уроки</td>
+                    <td>28.02.2026</td>
+                    <td>56</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <font size="2" color="#2E3B2E"><i>Новые истории появляются здесь после публикации</i></font>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div class="footer">
+        <font size="2">2026 Heritage — наследие историй и лайфхаков</font>
+    </div>
+
+</div>
+</body>
+</html>
